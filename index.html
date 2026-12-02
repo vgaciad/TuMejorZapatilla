@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador de zapatillas 2027 | TúMejorZapatilla</title>
+  <meta name="description" content="Compara zapatillas urbanas, de running, trail y ciclismo por precio, comodidad y uso. Guías de compra, comparativas y las mejores ofertas del día.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/menu.js"></script>
+  <script type="module" src="/src/comparador.js"></script>
+</head>
+<body>
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-lima focus:px-4 focus:py-2 focus:font-bold">Saltar al contenido</a>
+
+  <header class="sticky top-0 z-50 bg-tinta text-hueso">
+    <div class="contenedor relative flex h-16 items-center justify-between gap-6">
+      <a href="/" class="font-display text-2xl uppercase tracking-tight">TúMejor<span class="text-lima">Zapatilla</span></a>
+      <nav aria-label="Principal">
+        <button type="button" class="rounded-full border border-hueso/30 px-4 py-2 text-sm font-bold uppercase md:hidden" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+        <ul id="menu-principal" class="absolute inset-x-0 top-16 hidden flex-col gap-1 bg-tinta px-4 pb-6 md:static md:flex md:flex-row md:items-center md:gap-1 md:p-0">
+          <li><a href="/zapatillas-urbanas/" class="block rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition hover:bg-hueso hover:text-tinta ">Urbanas</a></li>
+          <li><a href="/zapatillas-running/" class="block rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition hover:bg-hueso hover:text-tinta ">Running</a></li>
+          <li><a href="/zapatillas-trail/" class="block rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition hover:bg-hueso hover:text-tinta ">Trail</a></li>
+          <li><a href="/zapatillas-ciclismo/" class="block rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition hover:bg-hueso hover:text-tinta ">Ciclismo</a></li>
+          <li><a href="/ofertas/" class="block rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition hover:bg-hueso hover:text-tinta text-lima">Ofertas</a></li>
+          <li><a href="/guias/" class="block rounded-full px-4 py-2 text-sm font-bold uppercase tracking-wide transition hover:bg-hueso hover:text-tinta ">Guías</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+      <section class="relative isolate overflow-hidden bg-tinta text-hueso">
+        <img src="/img/hero-pared-zapatillas-colores.webp" alt="Pared de una tienda con decenas de zapatillas urbanas y deportivas de colores" width="1600" height="900" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover">
+        <div class="absolute inset-0 -z-10 bg-linear-to-r from-tinta via-tinta/85 to-tinta/10"></div>
+        <div class="contenedor grid min-h-[78vh] items-center py-20">
+          <div class="max-w-3xl">
+            <p class="etiqueta">21 modelos comparados · actualizado en 2027</p>
+            <h1 class="mt-6 text-6xl sm:text-8xl lg:text-9xl">Comparador de zapatillas: <span class="text-lima">encuentra tu mejor par</span></h1>
+            <p class="mt-8 max-w-2xl text-lg text-hueso/90 md:text-xl">Comparamos zapatillas urbanas, de running, trail y ciclismo por precio, peso, materiales y uso. Filtra, ordena y llega a la comparativa que necesitas en dos clics.</p>
+            <div class="mt-10 flex flex-wrap gap-4">
+              <a class="btn-lima" href="#comparador-zapatillas">Comparar modelos</a>
+              <a class="btn border-2 border-hueso text-hueso hover:bg-hueso hover:text-tinta" href="/ofertas/">Ver ofertas de hoy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contenedor py-16 md:py-24" id="comparador-zapatillas">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <p class="etiqueta">Comparador</p>
+            <h2 class="titulo-seccion mt-4">Compara todos los modelos</h2>
+            <p class="mt-4 max-w-2xl text-lg text-gris">Filtra por tipo de zapatilla y ordena por precio o por peso. Cada modelo enlaza a su análisis completo.</p>
+          </div>
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo de zapatilla">
+              <button type="button" data-filtro="todas" aria-pressed="true" class="rounded-full border-2 border-tinta px-4 py-2 text-sm font-bold uppercase transition hover:bg-tinta hover:text-hueso aria-pressed:bg-tinta aria-pressed:text-lima">Todas</button>
+              <button type="button" data-filtro="urbanas" aria-pressed="false" class="rounded-full border-2 border-tinta px-4 py-2 text-sm font-bold uppercase transition hover:bg-tinta hover:text-hueso aria-pressed:bg-tinta aria-pressed:text-lima">Urbanas</button>
+              <button type="button" data-filtro="running" aria-pressed="false" class="rounded-full border-2 border-tinta px-4 py-2 text-sm font-bold uppercase transition hover:bg-tinta hover:text-hueso aria-pressed:bg-tinta aria-pressed:text-lima">Running</button>
+              <button type="button" data-filtro="trail" aria-pressed="false" class="rounded-full border-2 border-tinta px-4 py-2 text-sm font-bold uppercase transition hover:bg-tinta hover:text-hueso aria-pressed:bg-tinta aria-pressed:text-lima">Trail</button>
+              <button type="button" data-filtro="ciclismo" aria-pressed="false" class="rounded-full border-2 border-tinta px-4 py-2 text-sm font-bold uppercase transition hover:bg-tinta hover:text-hueso aria-pressed:bg-tinta aria-pressed:text-lima">Ciclismo</button>
+            </div>
+            <label class="flex items-center gap-2 text-sm font-bold">Ordenar
+              <select id="orden-comparador" class="rounded-full border-2 border-tinta bg-white px-4 py-2 text-sm font-semibold">
+                <option value="original">Destacados</option>
+                <option value="precio">Precio: menor a mayor</option>
+                <option value="peso">Peso: más ligeras</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="tabla-scroll mt-8">
+          <table class="tabla min-w-[900px]" id="comparador">
+            <caption><span id="contador-comparador" aria-live="polite">Mostrando 21 modelos</span> · Peso por zapatilla en talla 42 · Precios orientativos de venta oficial</caption>
+            <thead>
+              <tr><th scope="col">Modelo</th><th scope="col">Tipo</th><th scope="col">Uso ideal</th><th scope="col">Material</th><th scope="col">Peso</th><th scope="col">Drop</th><th scope="col">Precio</th><th scope="col"><span class="sr-only">Enlace al </span>Análisis</th></tr>
+            </thead>
+            <tbody>
+              <tr data-categoria="urbanas" data-precio="119.99" data-peso="480">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/nike-air-force-1-blanca-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Nike</span>Air Force 1 ’07</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Diario y estilo</td>
+                <td>Piel</td>
+                <td>480&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">119,99&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/air-force-1-vs-stan-smith/">Análisis<span class="sr-only"> de Nike Air Force 1 ’07</span></a></td>
+              </tr>
+              <tr data-categoria="urbanas" data-precio="120" data-peso="340">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/adidas-samba-og-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Adidas</span>Samba OG</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Estilo y paseo</td>
+                <td>Piel y ante</td>
+                <td>340&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">120&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/mejores-zapatillas-urbanas/#adidas-samba">Análisis<span class="sr-only"> de Adidas Samba OG</span></a></td>
+              </tr>
+              <tr data-categoria="urbanas" data-precio="130" data-peso="430">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/new-balance-550-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">New Balance</span>550</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Diario</td>
+                <td>Piel</td>
+                <td>430&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">130&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/mejores-zapatillas-urbanas/#new-balance-550">Análisis<span class="sr-only"> de New Balance 550</span></a></td>
+              </tr>
+              <tr data-categoria="urbanas" data-precio="150" data-peso="420">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/veja-campo-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Veja</span>Campo</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Diario y oficina</td>
+                <td>Piel sin cromo</td>
+                <td>420&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/mejores-zapatillas-urbanas/#veja-campo">Análisis<span class="sr-only"> de Veja Campo</span></a></td>
+              </tr>
+              <tr data-categoria="urbanas" data-precio="110" data-peso="380">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/adidas-stan-smith-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Adidas</span>Stan Smith</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Diario y estilo</td>
+                <td>Piel</td>
+                <td>380&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">110&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/air-force-1-vs-stan-smith/">Análisis<span class="sr-only"> de Adidas Stan Smith</span></a></td>
+              </tr>
+              <tr data-categoria="urbanas" data-precio="95" data-peso="420">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/converse-chuck-70-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Converse</span>Chuck 70</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Estilo y verano</td>
+                <td>Lona</td>
+                <td>420&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">95&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/mejores-zapatillas-urbanas/#converse-chuck-70">Análisis<span class="sr-only"> de Converse Chuck 70</span></a></td>
+              </tr>
+              <tr data-categoria="urbanas" data-precio="80" data-peso="400">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/vans-old-skool-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Vans</span>Old Skool</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-lima">Urbana</span></td>
+                <td>Skate y diario</td>
+                <td>Ante y lona</td>
+                <td>400&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">80&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-urbanas/mejores-zapatillas-urbanas/#vans-old-skool">Análisis<span class="sr-only"> de Vans Old Skool</span></a></td>
+              </tr>
+              <tr data-categoria="running" data-precio="150" data-peso="285">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatilla-running-malla-rosa-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Brooks</span>Ghost</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#bfe3ff]">Running</span></td>
+                <td>Entrenamiento diario</td>
+                <td>Malla técnica</td>
+                <td>285&nbsp;g</td>
+                <td>12&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-running/mejores-zapatillas-running-principiantes/#brooks-ghost">Análisis<span class="sr-only"> de Brooks Ghost</span></a></td>
+              </tr>
+              <tr data-categoria="running" data-precio="150" data-peso="280">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/asics-gel-cumulus-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Asics</span>Gel-Cumulus</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#bfe3ff]">Running</span></td>
+                <td>Entrenamiento diario</td>
+                <td>Malla técnica</td>
+                <td>280&nbsp;g</td>
+                <td>8&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-running/mejores-zapatillas-running-principiantes/#asics-gel-cumulus">Análisis<span class="sr-only"> de Asics Gel-Cumulus</span></a></td>
+              </tr>
+              <tr data-categoria="running" data-precio="140" data-peso="283">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/nike-pegasus-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Nike</span>Pegasus</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#bfe3ff]">Running</span></td>
+                <td>Entrenamiento y series</td>
+                <td>Malla técnica</td>
+                <td>283&nbsp;g</td>
+                <td>10&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">140&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-running/mejores-zapatillas-running-principiantes/#nike-pegasus">Análisis<span class="sr-only"> de Nike Pegasus</span></a></td>
+              </tr>
+              <tr data-categoria="running" data-precio="150" data-peso="285">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/corredor-zapatillas-ritmo-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">New Balance</span>Fresh Foam X 880</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#bfe3ff]">Running</span></td>
+                <td>Entrenamiento diario</td>
+                <td>Malla técnica</td>
+                <td>285&nbsp;g</td>
+                <td>10&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-running/mejores-zapatillas-running-principiantes/#new-balance-880">Análisis<span class="sr-only"> de New Balance Fresh Foam X 880</span></a></td>
+              </tr>
+              <tr data-categoria="running" data-precio="150" data-peso="265">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/hoka-clifton-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Hoka</span>Clifton</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#bfe3ff]">Running</span></td>
+                <td>Rodajes largos</td>
+                <td>Malla técnica</td>
+                <td>265&nbsp;g</td>
+                <td>8&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-running/mejores-zapatillas-running-principiantes/#hoka-clifton">Análisis<span class="sr-only"> de Hoka Clifton</span></a></td>
+              </tr>
+              <tr data-categoria="running" data-precio="150" data-peso="255">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/saucony-ride-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Saucony</span>Ride</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#bfe3ff]">Running</span></td>
+                <td>Entrenamiento diario</td>
+                <td>Malla técnica</td>
+                <td>255&nbsp;g</td>
+                <td>8&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-running/mejores-zapatillas-running-principiantes/#saucony-ride">Análisis<span class="sr-only"> de Saucony Ride</span></a></td>
+              </tr>
+              <tr data-categoria="trail" data-precio="140" data-peso="300">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatillas-trail-embarradas-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Salomon</span>Speedcross</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#ffd8a8]">Trail</span></td>
+                <td>Barro y montaña técnica</td>
+                <td>Malla con refuerzos</td>
+                <td>300&nbsp;g</td>
+                <td>10&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">140&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-trail/#modelos">Análisis<span class="sr-only"> de Salomon Speedcross</span></a></td>
+              </tr>
+              <tr data-categoria="trail" data-precio="155" data-peso="275">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatilla-trail-barro-suelo-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Hoka</span>Speedgoat</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#ffd8a8]">Trail</span></td>
+                <td>Larga distancia</td>
+                <td>Malla técnica</td>
+                <td>275&nbsp;g</td>
+                <td>5&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">155&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-trail/#modelos">Análisis<span class="sr-only"> de Hoka Speedgoat</span></a></td>
+              </tr>
+              <tr data-categoria="trail" data-precio="150" data-peso="310">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/corredora-trail-sendero-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Brooks</span>Cascadia</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#ffd8a8]">Trail</span></td>
+                <td>Pistas y senderos</td>
+                <td>Malla con puntera reforzada</td>
+                <td>310&nbsp;g</td>
+                <td>6&nbsp;mm</td>
+                <td class="font-black whitespace-nowrap">150&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-trail/#modelos">Análisis<span class="sr-only"> de Brooks Cascadia</span></a></td>
+              </tr>
+              <tr data-categoria="ciclismo" data-precio="200" data-peso="250">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/specialized-torch-carretera-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Specialized</span>Torch 2.0</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#e5d4ff]">Ciclismo</span></td>
+                <td>Carretera</td>
+                <td>Sintético con cierre BOA</td>
+                <td>250&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">200&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-ciclismo/#modelos">Análisis<span class="sr-only"> de Specialized Torch 2.0</span></a></td>
+              </tr>
+              <tr data-categoria="ciclismo" data-precio="120" data-peso="250">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatilla-ciclismo-carretera-blanca-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Shimano</span>RC3</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#e5d4ff]">Ciclismo</span></td>
+                <td>Carretera y spinning</td>
+                <td>Sintético con BOA</td>
+                <td>250&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">120&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-ciclismo/#modelos">Análisis<span class="sr-only"> de Shimano RC3</span></a></td>
+              </tr>
+              <tr data-categoria="ciclismo" data-precio="110" data-peso="330">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatilla-ciclismo-calas-pedal-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Shimano</span>XC3</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#e5d4ff]">Ciclismo</span></td>
+                <td>MTB XC y spinning</td>
+                <td>Sintético</td>
+                <td>330&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">110&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-ciclismo/zapatillas-mtb/">Análisis<span class="sr-only"> de Shimano XC3</span></a></td>
+              </tr>
+              <tr data-categoria="ciclismo" data-precio="110" data-peso="410">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatilla-mtb-pedal-plano-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Five Ten</span>Freerider</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#e5d4ff]">Ciclismo</span></td>
+                <td>Enduro y ciudad</td>
+                <td>Ante sintético</td>
+                <td>410&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">110&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-ciclismo/zapatillas-mtb/">Análisis<span class="sr-only"> de Five Ten Freerider</span></a></td>
+              </tr>
+              <tr data-categoria="ciclismo" data-precio="130" data-peso="380">
+                <th scope="row">
+                  <span class="flex items-center gap-3">
+                    <img src="/img/zapatilla-mtb-plana-gris-mini.webp" alt="" width="56" height="56" loading="lazy" class="size-14 shrink-0 rounded-xl object-cover">
+                    <span><span class="block text-xs font-medium uppercase tracking-wider text-gris">Five Ten</span>Trailcross LT</span>
+                  </span>
+                </th>
+                <td><span class="rounded-full px-2.5 py-1 text-xs font-bold bg-[#e5d4ff]">Ciclismo</span></td>
+                <td>Trail y enduro</td>
+                <td>Malla con puntera de goma</td>
+                <td>380&nbsp;g</td>
+                <td>—</td>
+                <td class="font-black whitespace-nowrap">130&nbsp;€</td>
+                <td><a class="enlace whitespace-nowrap" href="/zapatillas-ciclismo/zapatillas-mtb/">Análisis<span class="sr-only"> de Five Ten Trailcross LT</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bg-white py-16 md:py-24">
+        <div class="contenedor">
+          <h2 class="titulo-seccion">Zapatillas por tipo</h2>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2">
+            <a href="/zapatillas-urbanas/" class="group relative isolate block overflow-hidden rounded-3xl">
+              <img src="/img/categoria-zapatillas-urbanas.webp" alt="Zapatillas urbanas blancas de piel sobre el asfalto" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105">
+              <span class="absolute inset-0 bg-linear-to-t from-tinta via-tinta/30 to-transparent"></span>
+              <span class="absolute inset-x-0 bottom-0 p-6 text-hueso md:p-8">
+                <span class="block font-display text-5xl uppercase md:text-6xl">Zapatillas urbanas</span>
+                <span class="mt-2 block max-w-sm text-hueso/85">Clásicos de piel, retro y blancas que combinan con todo.</span>
+                <span class="mt-4 inline-block rounded-full bg-lima px-4 py-2 text-sm font-bold uppercase text-tinta">Ver urbanas →</span>
+              </span>
+            </a>
+            <a href="/zapatillas-running/" class="group relative isolate block overflow-hidden rounded-3xl">
+              <img src="/img/categoria-zapatillas-running.webp" alt="Zapatillas de running sobre una pista de atletismo" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105">
+              <span class="absolute inset-0 bg-linear-to-t from-tinta via-tinta/30 to-transparent"></span>
+              <span class="absolute inset-x-0 bottom-0 p-6 text-hueso md:p-8">
+                <span class="block font-display text-5xl uppercase md:text-6xl">Zapatillas running</span>
+                <span class="mt-2 block max-w-sm text-hueso/85">Amortiguación, drop y pisada para correr en asfalto.</span>
+                <span class="mt-4 inline-block rounded-full bg-lima px-4 py-2 text-sm font-bold uppercase text-tinta">Ver running →</span>
+              </span>
+            </a>
+            <a href="/zapatillas-trail/" class="group relative isolate block overflow-hidden rounded-3xl">
+              <img src="/img/categoria-zapatillas-trail.webp" alt="Zapatilla de trail levantando tierra en un sendero de montaña" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105">
+              <span class="absolute inset-0 bg-linear-to-t from-tinta via-tinta/30 to-transparent"></span>
+              <span class="absolute inset-x-0 bottom-0 p-6 text-hueso md:p-8">
+                <span class="block font-display text-5xl uppercase md:text-6xl">Zapatillas trail</span>
+                <span class="mt-2 block max-w-sm text-hueso/85">Agarre y protección para correr por montaña.</span>
+                <span class="mt-4 inline-block rounded-full bg-lima px-4 py-2 text-sm font-bold uppercase text-tinta">Ver trail →</span>
+              </span>
+            </a>
+            <a href="/zapatillas-ciclismo/" class="group relative isolate block overflow-hidden rounded-3xl">
+              <img src="/img/categoria-zapatillas-ciclismo.webp" alt="Zapatilla de ciclismo con calas enganchada al pedal de una bicicleta" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105">
+              <span class="absolute inset-0 bg-linear-to-t from-tinta via-tinta/30 to-transparent"></span>
+              <span class="absolute inset-x-0 bottom-0 p-6 text-hueso md:p-8">
+                <span class="block font-display text-5xl uppercase md:text-6xl">Zapatillas ciclismo</span>
+                <span class="mt-2 block max-w-sm text-hueso/85">Carretera, MTB y spinning: calas, suelas y cierres.</span>
+                <span class="mt-4 inline-block rounded-full bg-lima px-4 py-2 text-sm font-bold uppercase text-tinta">Ver ciclismo →</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contenedor py-16 md:py-20">
+        <h2 class="titulo-seccion">Las más buscadas esta semana</h2>
+        <p class="mt-4 max-w-3xl text-lg text-gris">Los modelos que más consultan nuestros lectores, con su precio orientativo y enlace a la tienda oficial.</p>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="tarjeta">
+            <div class="aspect-square overflow-hidden bg-linea">
+              <img src="/img/nike-air-force-1-blanca.webp" alt="Zapatilla Nike Air Force 1 blanca de piel junto a su caja roja" width="800" height="800" loading="lazy" class="h-full w-full object-cover">
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gris">Nike</p>
+              <h3 class="mt-1 text-xl">Air Force 1 ’07</h3>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                <li class="chip">Piel</li>
+                <li class="chip">Suela gruesa</li>
+                <li class="chip">Icono desde 1982</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <p class="flex items-baseline justify-between gap-2"><span class="text-2xl font-black">119,99&nbsp;€</span><span class="text-xs text-gris">Precio orientativo</span></p>
+                <a class="btn-lima mt-3 w-full" href="https://www.nike.com/es/" rel="sponsored nofollow noopener" target="_blank">Ver precio<span class="sr-only"> de Nike Air Force 1 ’07 en la tienda oficial</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="aspect-square overflow-hidden bg-linea">
+              <img src="/img/adidas-samba-og.webp" alt="Zapatilla Adidas Samba blanca con tres rayas negras sobre suelo de madera" width="800" height="800" loading="lazy" class="h-full w-full object-cover">
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gris">Adidas</p>
+              <h3 class="mt-1 text-xl">Samba OG</h3>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                <li class="chip">Ligera</li>
+                <li class="chip">Suela de goma</li>
+                <li class="chip">Perfil bajo</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <p class="flex items-baseline justify-between gap-2"><span class="text-2xl font-black">120&nbsp;€</span><span class="text-xs text-gris">Precio orientativo</span></p>
+                <a class="btn-lima mt-3 w-full" href="https://www.adidas.es/" rel="sponsored nofollow noopener" target="_blank">Ver precio<span class="sr-only"> de Adidas Samba OG en la tienda oficial</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="aspect-square overflow-hidden bg-linea">
+              <img src="/img/nike-pegasus.webp" alt="Zapatilla de running Nike negra flotando sobre fondo blanco" width="800" height="800" loading="lazy" class="h-full w-full object-cover">
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gris">Nike</p>
+              <h3 class="mt-1 text-xl">Pegasus</h3>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                <li class="chip">Reactiva</li>
+                <li class="chip">Polivalente</li>
+                <li class="chip">Muy vendida</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <p class="flex items-baseline justify-between gap-2"><span class="text-2xl font-black">140&nbsp;€</span><span class="text-xs text-gris">Precio orientativo</span></p>
+                <a class="btn-lima mt-3 w-full" href="https://www.nike.com/es/" rel="sponsored nofollow noopener" target="_blank">Ver precio<span class="sr-only"> de Nike Pegasus en la tienda oficial</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="tarjeta">
+            <div class="aspect-square overflow-hidden bg-linea">
+              <img src="/img/zapatillas-trail-embarradas.webp" alt="Par de zapatillas de trail grises con cordones amarillos llenas de barro" width="800" height="800" loading="lazy" class="h-full w-full object-cover">
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-bold uppercase tracking-widest text-gris">Salomon</p>
+              <h3 class="mt-1 text-xl">Speedcross</h3>
+              <ul class="mt-3 flex flex-wrap gap-1.5">
+                <li class="chip">Tacos agresivos</li>
+                <li class="chip">Agarre en barro</li>
+                <li class="chip">Cordón rápido</li>
+              </ul>
+              <div class="mt-auto pt-5">
+                <p class="flex items-baseline justify-between gap-2"><span class="text-2xl font-black">140&nbsp;€</span><span class="text-xs text-gris">Precio orientativo</span></p>
+                <a class="btn-lima mt-3 w-full" href="https://www.salomon.com/es-es/" rel="sponsored nofollow noopener" target="_blank">Ver precio<span class="sr-only"> de Salomon Speedcross en la tienda oficial</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bg-tinta py-16 text-hueso md:py-24">
+        <div class="contenedor">
+          <h2 class="titulo-seccion">Comparativas destacadas</h2>
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <a href="/zapatillas-urbanas/mejores-zapatillas-urbanas/" class="group overflow-hidden rounded-3xl bg-hueso/5 ring-1 ring-hueso/15 transition hover:ring-lima">
+              <img src="/img/mejores-zapatillas-urbanas-2027.webp" alt="Pared con decenas de pares de zapatillas urbanas expuestas en una tienda" width="1600" height="800" loading="lazy" class="aspect-[2/1] w-full object-cover">
+              <span class="block p-6"><span class="etiqueta">Top 7</span><span class="mt-3 block text-2xl font-bold">Las 7 mejores zapatillas urbanas de 2027</span><span class="mt-2 block text-hueso/75">Comodidad, materiales y precio, modelo a modelo.</span></span>
+            </a>
+            <a href="/zapatillas-urbanas/air-force-1-vs-stan-smith/" class="group overflow-hidden rounded-3xl bg-hueso/5 ring-1 ring-hueso/15 transition hover:ring-lima">
+              <img src="/img/air-force-1-vs-stan-smith.webp" alt="Zapatilla Nike Air Force 1 blanca junto a un par de Adidas Stan Smith blancas" width="1600" height="800" loading="lazy" class="aspect-[2/1] w-full object-cover">
+              <span class="block p-6"><span class="etiqueta">Cara a cara</span><span class="mt-3 block text-2xl font-bold">Air Force 1 vs Stan Smith</span><span class="mt-2 block text-hueso/75">Dos clásicos blancos frente a frente: cuál te conviene.</span></span>
+            </a>
+            <a href="/zapatillas-running/mejores-zapatillas-running-principiantes/" class="group overflow-hidden rounded-3xl bg-hueso/5 ring-1 ring-hueso/15 transition hover:ring-lima">
+              <img src="/img/zapatillas-running-principiantes.webp" alt="Corredores populares en una carrera urbana" width="1600" height="800" loading="lazy" class="aspect-[2/1] w-full object-cover">
+              <span class="block p-6"><span class="etiqueta">Empieza a correr</span><span class="mt-3 block text-2xl font-bold">Mejores zapatillas running para principiantes</span><span class="mt-2 block text-hueso/75">6 modelos amortiguados y estables para tus primeros kilómetros.</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contenedor py-16 md:py-24">
+        <div class="overflow-hidden rounded-[2rem] bg-coral p-8 text-tinta md:p-14">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <h2 class="titulo-seccion">Ofertas de hoy</h2>
+              <p class="mt-3 max-w-xl text-lg">Descuentos reales en modelos que hemos comparado. Precios de ejemplo.</p>
+            </div>
+            <a class="btn-negro" href="/ofertas/">Ver todas las ofertas de zapatillas</a>
+          </div>
+          <ul class="mt-10 grid gap-4 md:grid-cols-3">
+            <li class="flex items-center gap-4 rounded-2xl bg-hueso p-4">
+              <img src="/img/nike-air-force-1-blanca-mini.webp" alt="" width="80" height="80" loading="lazy" class="size-20 rounded-xl object-cover">
+              <p><span class="block font-bold">Nike Air Force 1 ’07</span><del class="text-sm text-gris">119,99&nbsp;€</del> <span class="text-xl font-black">89,99&nbsp;€</span> <span class="ml-1 rounded-full bg-tinta px-2 py-0.5 text-xs font-bold text-lima">-25%</span></p>
+            </li>
+            <li class="flex items-center gap-4 rounded-2xl bg-hueso p-4">
+              <img src="/img/nike-pegasus-mini.webp" alt="" width="80" height="80" loading="lazy" class="size-20 rounded-xl object-cover">
+              <p><span class="block font-bold">Nike Pegasus</span><del class="text-sm text-gris">140&nbsp;€</del> <span class="text-xl font-black">98&nbsp;€</span> <span class="ml-1 rounded-full bg-tinta px-2 py-0.5 text-xs font-bold text-lima">-30%</span></p>
+            </li>
+            <li class="flex items-center gap-4 rounded-2xl bg-hueso p-4">
+              <img src="/img/zapatilla-mtb-pedal-plano-mini.webp" alt="" width="80" height="80" loading="lazy" class="size-20 rounded-xl object-cover">
+              <p><span class="block font-bold">Five Ten Freerider</span><del class="text-sm text-gris">110&nbsp;€</del> <span class="text-xl font-black">77&nbsp;€</span> <span class="ml-1 rounded-full bg-tinta px-2 py-0.5 text-xs font-bold text-lima">-30%</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="contenedor pb-16 md:pb-24">
+        <h2 class="titulo-seccion">Guías para acertar con tu compra</h2>
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/guias/como-elegir-talla-zapatillas/" class="tarjeta">
+            <div class="aspect-[4/3] overflow-hidden"><img src="/img/medir-pie-talla-zapatillas.webp" alt="Cinta métrica extendida sobre una mesa naranja" width="1200" height="700" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><p class="etiqueta">Guía</p><p class="mt-3 text-2xl font-bold leading-tight">Cómo saber mi talla de zapatillas</p><p class="mt-2 text-gris">Mide tu pie en casa y convierte entre EU, UK y US.</p></div>
+          </a>
+          <a href="/guias/como-limpiar-zapatillas-blancas/" class="tarjeta">
+            <div class="aspect-[4/3] overflow-hidden"><img src="/img/limpiar-zapatillas-blancas-cepillo.webp" alt="Persona limpiando una zapatilla blanca con un cepillo" width="1200" height="700" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><p class="etiqueta">Guía</p><p class="mt-3 text-2xl font-bold leading-tight">Cómo limpiar zapatillas blancas</p><p class="mt-2 text-gris">Paso a paso según el material: piel, lona o malla.</p></div>
+          </a>
+          <a href="/guias/diferencias-zapatillas-running-trail/" class="tarjeta">
+            <div class="aspect-[4/3] overflow-hidden"><img src="/img/suela-zapatilla-running-vs-trail.webp" alt="Suela de una zapatilla de asfalto junto a una zapatilla de trail con barro" width="1200" height="700" loading="lazy" class="h-full w-full object-cover"></div>
+            <div class="p-6"><p class="etiqueta">Guía</p><p class="mt-3 text-2xl font-bold leading-tight">Diferencia entre zapatillas de running y trail</p><p class="mt-2 text-gris">Suela, tacos, protección y drop explicados.</p></div>
+          </a>
+        </div>
+        <p class="mt-8"><a class="enlace" href="/guias/">Ver todas las guías para elegir zapatillas</a></p>
+      </section>
+
+      <section class="bg-white py-16 md:py-24">
+        <div class="contenedor grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 class="titulo-seccion">Cómo comparamos las zapatillas</h2>
+            <p class="mt-6 text-lg text-gris">No vendemos zapatillas: las comparamos. Cada modelo se analiza con los mismos criterios para que puedas elegir con datos y no solo por la foto.</p>
+          </div>
+          <ol class="grid gap-4 sm:grid-cols-2">
+            <li class="rounded-3xl bg-hueso p-6"><span class="font-display text-5xl text-coral-oscuro">01</span><h3 class="mt-2 text-xl">Datos oficiales</h3><p class="mt-2 text-gris">Peso, drop, materiales y precio de venta de cada marca.</p></li>
+            <li class="rounded-3xl bg-hueso p-6"><span class="font-display text-5xl text-coral-oscuro">02</span><h3 class="mt-2 text-xl">Uso real</h3><p class="mt-2 text-gris">Valoramos comodidad, ajuste y durabilidad en el día a día.</p></li>
+            <li class="rounded-3xl bg-hueso p-6"><span class="font-display text-5xl text-coral-oscuro">03</span><h3 class="mt-2 text-xl">Opiniones contrastadas</h3><p class="mt-2 text-gris">Cruzamos reseñas de corredores, ciclistas y tiendas especializadas.</p></li>
+            <li class="rounded-3xl bg-hueso p-6"><span class="font-display text-5xl text-coral-oscuro">04</span><h3 class="mt-2 text-xl">Independencia</h3><p class="mt-2 text-gris">Las comisiones de afiliación nunca deciden qué modelo recomendamos.</p></li>
+          </ol>
+        </div>
+      </section>
+  </main>
+
+  <footer class="mt-24 bg-tinta text-hueso">
+    <div class="contenedor grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="/" class="font-display text-3xl uppercase">TúMejor<span class="text-lima">Zapatilla</span></a>
+        <p class="mt-4 text-sm text-hueso/75">Comparativas, guías de compra y ofertas de zapatillas urbanas, de running, trail y ciclismo.</p>
+      </div>
+      <div>
+        <p class="font-display text-xl uppercase text-lima">Zapatillas</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="hover:text-lima" href="/zapatillas-urbanas/">Zapatillas urbanas</a></li>
+          <li><a class="hover:text-lima" href="/zapatillas-running/">Zapatillas running</a></li>
+          <li><a class="hover:text-lima" href="/zapatillas-trail/">Zapatillas trail running</a></li>
+          <li><a class="hover:text-lima" href="/zapatillas-ciclismo/">Zapatillas de ciclismo</a></li>
+          <li><a class="hover:text-lima" href="/ofertas/">Ofertas de zapatillas</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display text-xl uppercase text-lima">Guías</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="hover:text-lima" href="/guias/">Cómo elegir zapatillas</a></li>
+          <li><a class="hover:text-lima" href="/guias/como-elegir-talla-zapatillas/">Cómo saber tu talla</a></li>
+          <li><a class="hover:text-lima" href="/guias/como-limpiar-zapatillas-blancas/">Cómo limpiar zapatillas blancas</a></li>
+          <li><a class="hover:text-lima" href="/guias/diferencias-zapatillas-running-trail/">Running frente a trail</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-display text-xl uppercase text-lima">Legal</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="hover:text-lima" href="/aviso-legal/">Aviso legal</a></li>
+          <li><a class="hover:text-lima" href="/politica-de-privacidad/">Política de privacidad</a></li>
+          <li><a class="hover:text-lima" href="/politica-de-cookies/">Política de cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-hueso/15">
+      <div class="contenedor space-y-2 py-6 text-xs text-hueso/70">
+        <p>Algunos enlaces de esta web son de afiliación: si compras a través de ellos, la tienda nos paga una pequeña comisión sin coste para ti. Los precios son orientativos.</p>
+        <p>Fotografías: <a class="underline hover:text-lima" href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a> (créditos completos en el README del proyecto). Web educativa de ejemplo · Proyecto SEO 1.º DAM · IES Barajas.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

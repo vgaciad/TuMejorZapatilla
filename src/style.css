@@ -1,0 +1,184 @@
+/* =========================================================
+   TúMejorZapatilla · hoja de estilos única (Tailwind CSS v4)
+   ========================================================= */
+
+/* Fuentes alojadas en la propia web (sin peticiones a Google Fonts) */
+@import "@fontsource/anton";
+@import "@fontsource-variable/inter";
+
+@import "tailwindcss";
+
+/* Tokens de diseño: Tailwind crea clases como bg-lima, text-tinta o font-display */
+@theme {
+  --color-hueso: #f7f5f0;
+  --color-tinta: #111111;
+  --color-lima: #c6f432;
+  --color-coral: #ff5a36;
+  --color-coral-oscuro: #b93a0b;
+  --color-gris: #5b5b5b;
+  --color-linea: #e4e0d6;
+
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-hueso text-tinta font-sans antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display uppercase leading-none tracking-tight;
+  }
+
+  h3 {
+    @apply font-bold leading-tight;
+  }
+
+  /* Foco visible y con contraste en cualquier fondo (accesibilidad) */
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-lima);
+  }
+}
+
+@layer components {
+  /* Contenedor centrado de toda la web */
+  .contenedor {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Texto largo legible: guías, explicaciones y páginas legales */
+  .prosa {
+    @apply max-w-3xl text-lg leading-relaxed text-tinta/90;
+  }
+  .prosa p {
+    @apply mb-5;
+  }
+  .prosa h2 {
+    @apply mt-14 mb-5 text-4xl md:text-5xl;
+  }
+  .prosa h3 {
+    @apply mt-8 mb-3 text-2xl;
+  }
+  .prosa ul,
+  .prosa ol {
+    @apply mb-6 space-y-2 pl-6;
+  }
+  .prosa ul {
+    @apply list-disc;
+  }
+  .prosa ol {
+    @apply list-decimal;
+  }
+  .prosa a {
+    @apply font-semibold underline decoration-lima decoration-4 underline-offset-4 hover:bg-lima;
+  }
+
+  /* Botones */
+  .btn,
+  .btn-lima,
+  .btn-negro,
+  .btn-borde {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wide transition;
+  }
+  .btn-lima {
+    @apply bg-lima text-tinta hover:bg-tinta hover:text-lima;
+  }
+  .btn-negro {
+    @apply bg-tinta text-hueso hover:bg-lima hover:text-tinta;
+  }
+  .btn-borde {
+    @apply border-2 border-tinta text-tinta hover:bg-tinta hover:text-hueso;
+  }
+
+  /* Etiqueta pequeña sobre titulares ("Comparativa", "Guía"...) */
+  .etiqueta {
+    @apply inline-block rounded-full bg-lima px-3 py-1 text-xs font-bold uppercase tracking-widest text-tinta;
+  }
+
+  /* Rasgos de una zapatilla en forma de píldora */
+  .chip {
+    @apply rounded-full border border-linea bg-hueso px-2.5 py-1 text-xs font-medium text-gris;
+  }
+
+  /* Tarjeta base (producto, guía, categoría) */
+  .tarjeta {
+    @apply flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-linea transition duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+  .tarjeta img {
+    @apply transition duration-500;
+  }
+  .tarjeta:hover img {
+    @apply scale-105;
+  }
+
+  /* Tabla comparativa: scroll horizontal en móvil */
+  .tabla-scroll {
+    @apply relative overflow-x-auto rounded-3xl bg-white shadow-sm ring-1 ring-linea;
+  }
+  .tabla {
+    @apply w-full min-w-[640px] border-collapse text-left text-sm;
+  }
+  .tabla caption {
+    @apply px-5 pt-5 pb-3 text-left text-sm text-gris;
+  }
+  .tabla thead th {
+    @apply bg-tinta px-4 py-3 text-xs font-bold uppercase tracking-wider text-hueso;
+  }
+  .tabla tbody th,
+  .tabla td {
+    @apply border-t border-linea px-4 py-3 align-middle;
+  }
+  .tabla tbody th {
+    @apply font-bold;
+  }
+  .tabla tbody tr:nth-child(even) {
+    @apply bg-hueso/60;
+  }
+
+  /* Preguntas frecuentes con <details> */
+  .faq details {
+    @apply rounded-2xl bg-white p-5 ring-1 ring-linea open:ring-2 open:ring-tinta;
+  }
+  .faq summary {
+    @apply cursor-pointer list-none text-lg font-bold marker:hidden;
+  }
+  .faq summary::after {
+    content: "+";
+    @apply float-right font-display text-2xl leading-none;
+  }
+  .faq details[open] summary::after {
+    content: "–";
+  }
+  .faq details p {
+    @apply mt-3 text-gris;
+  }
+
+  /* Titular de sección */
+  .titulo-seccion {
+    @apply text-4xl sm:text-5xl md:text-6xl;
+  }
+
+  /* Enlaces de texto dentro de tarjetas o bloques */
+  .enlace {
+    @apply font-semibold underline decoration-lima decoration-4 underline-offset-4 hover:bg-lima;
+  }
+}
+
+@layer components {
+  /* Migas de pan: separador "›" entre elementos */
+  .migas li + li::before {
+    content: "›";
+    @apply mr-2 opacity-60;
+  }
+  .migas a {
+    @apply underline-offset-4 hover:underline;
+  }
+}
