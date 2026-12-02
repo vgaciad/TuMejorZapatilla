@@ -24,7 +24,6 @@ const imagenes = [
   ['mejores-zapatillas-urbanas-2027', 'joHasPcobwg', 1600, 800],
   ['zapatilla-urbana-piel-blanca-detalle', 'ikx-OFw-hVo', 800, 600],
   ['zapatillas-blancas-piel-lona', '0eVzM8_Ru8I', 1600, 700],
-  ['air-force-1-vs-stan-smith', ['7fEgCk-1Hkw', 'BeClz11lyXY'], 1600, 800],
   // Silo running, trail y ciclismo
   ['zapatillas-running-asfalto', 'XiZ7pRvCzro', 1600, 700],
   ['zapatillas-running-principiantes', 'Y0woUmyxGrw', 1600, 800],
@@ -39,28 +38,7 @@ const imagenes = [
   ['limpiar-zapatillas-blancas-cepillo', 'DqHhn-N2Nt0', 1200, 700],
   ['zapatillas-blancas-cepillo-limpiador', 'Z0KXvonqYZc', 800, 500],
   ['suela-zapatilla-running-vs-trail', ['ozIjZd7ZZ9s', '26tHAncRbsU'], 1200, 700],
-  // Productos (cuadradas)
-  ['nike-air-force-1-blanca', 'wFNTfYo9Vnc', 800, 800],
-  ['adidas-samba-og', 'fIflxqqzBQY', 800, 800],
-  ['new-balance-550', 'goYYamcwi1Q', 800, 800],
-  ['veja-campo', 'puP3ZeqXvDM', 800, 800],
-  ['adidas-stan-smith', 'BeClz11lyXY', 800, 800],
-  ['converse-chuck-70', 'dOCjH4GNxj0', 800, 800],
-  ['vans-old-skool', 'PPCxeroNsPA', 800, 800],
-  ['zapatilla-running-malla-rosa', 'Fd24fpdxJsQ', 800, 800],
-  ['asics-gel-cumulus', 'A4579vLezz8', 800, 800],
-  ['nike-pegasus', 'LxVxPA1LOVM', 800, 800],
-  ['corredor-zapatillas-ritmo', '9orpQvNujSM', 800, 800],
-  ['hoka-clifton', 'gIUoWrD_bZ8', 800, 800],
-  ['saucony-ride', 'W_uDEmTq0po', 800, 800],
-  ['zapatillas-trail-embarradas', 'A2dnBl9LafE', 800, 800],
-  ['zapatilla-trail-barro-suelo', '26tHAncRbsU', 800, 800],
-  ['corredora-trail-sendero', 'xtZc0f1wt4Y', 800, 800],
-  ['specialized-torch-carretera', '_8LfrlY9hdQ', 800, 800],
-  ['zapatilla-ciclismo-carretera-blanca', '-JsLU0kIA04', 800, 800],
-  ['zapatilla-ciclismo-calas-pedal', 'eKTZxPnGPQo', 800, 800],
-  ['zapatilla-mtb-pedal-plano', 'U9gzZfo6QGM', 800, 800],
-  ['zapatilla-mtb-plana-gris', '-44CwlhKgHw', 800, 800],
+  // AF1 vs Stan Smith: montaje con las fotos oficiales de producto (ver «packshots» más abajo)
 ]
 
 // Recorta una foto al tamaño pedido buscando la zona con más interés (strategy.attention)
@@ -84,9 +62,69 @@ for (const [nombre, id, ancho, alto] of imagenes) {
   console.log(`${nombre}.webp  ${ancho}x${alto}  ${Math.round(info.size / 1024)} KB`)
 }
 
-// Miniaturas de 160x160 para la tabla del comparador de la home (pesan ~5 KB cada una)
-for (const [nombre, , ancho, alto] of imagenes) {
-  if (ancho !== 800 || alto !== 800) continue
-  await sharp(`${DESTINO}/${nombre}.webp`).resize(160, 160).webp({ quality: 70 }).toFile(`${DESTINO}/${nombre}-mini.webp`)
+// ---------- Fotos oficiales de producto (packshots de la marca) ----------
+// Originales en imagenes-originales/producto/. © de cada marca; ver README.
+const PRODUCTO = `${ORIGEN}/producto`
+const packshots = [
+  ['nike-air-force-1-07-blanca', 'af1.png', 'entera'],
+  ['adidas-samba-og-blanca-negra', 'samba.jpg'],
+  ['new-balance-550-blanca-verde', 'nb550.jpg'],
+  ['veja-campo-blanca-negra', 'veja.jpg'],
+  ['adidas-stan-smith-blanca-verde', 'stan.jpg'],
+  ['converse-chuck-70-hi-negra', 'chuck-a.jpg'],
+  ['vans-old-skool-negra', 'vans-classic.jpg'],
+  ['brooks-ghost-18', 'ghost-b.jpg'],
+  ['asics-gel-cumulus-28', 'cumulus-020.jpg'],
+  ['nike-pegasus-42', 'pegasus.png', 'entera'],
+  ['new-balance-880v15', 'nb880.jpg'],
+  ['hoka-clifton-10', 'clifton-BWHT.png'],
+  ['saucony-ride-19', 'ride-100.jpg'],
+  ['salomon-speedcross-6', 'speedcross.png'],
+  ['hoka-speedgoat-6', 'speedgoat.png'],
+  ['brooks-cascadia-19', 'cascadia-a.jpg'],
+  ['specialized-torch-2', 'torch.webp'],
+  ['shimano-rc3', 'rc3.jpg'],
+  ['shimano-xc3', 'xc3.jpg'],
+  ['five-ten-freerider', 'freerider.jpg'],
+  ['five-ten-trailcross-lt', 'trailcross.jpg'],
+]
+
+// Color medio de las 4 esquinas: es el fondo del estudio de la marca
+async function colorFondo(buffer) {
+  const { data, info } = await sharp(buffer).raw().toBuffer({ resolveWithObject: true })
+  const px = (x, y) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]] }
+  const esquinas = [px(2, 2), px(info.width - 3, 2), px(2, info.height - 3), px(info.width - 3, info.height - 3)]
+  const [r, g, b] = [0, 1, 2].map((c) => Math.round(esquinas.reduce((t, e) => t + e[c], 0) / 4))
+  return { r, g, b }
 }
-console.log('Miniaturas del comparador creadas')
+
+// Las fotos de Nike ya son cuadradas y con fondo degradado: se usan enteras ('entera')
+// Quita el margen del fondo y centra la zapatilla en un lienzo del tamaño pedido,
+// rellenando con el mismo color de fondo para que no se note el corte
+async function encuadrar(archivo, ancho, alto, ocupa = 0.86, modo) {
+  const base = await sharp(`${PRODUCTO}/${archivo}`).flatten({ background: '#ffffff' }).toBuffer()
+  if (modo === 'entera') return sharp(base).resize(ancho, alto, { fit: 'cover' })
+  const fondo = await colorFondo(base)
+  const recorte = await sharp(base).trim({ background: fondo, threshold: 18 }).toBuffer()
+  const pieza = await sharp(recorte)
+    .resize(Math.round(ancho * ocupa), Math.round(alto * ocupa), { fit: 'inside' })
+    .toBuffer({ resolveWithObject: true })
+  return sharp({ create: { width: ancho, height: alto, channels: 3, background: fondo } })
+    .composite([{ input: pieza.data, left: Math.round((ancho - pieza.info.width) / 2), top: Math.round((alto - pieza.info.height) / 2) }])
+}
+
+for (const [nombre, archivo, modo] of packshots) {
+  const cuadrada = await (await encuadrar(archivo, 800, 800, 0.86, modo)).webp({ quality: 82 }).toBuffer()
+  fs.writeFileSync(`${DESTINO}/${nombre}.webp`, cuadrada)
+  // Miniatura de 160x160 para el comparador de la home (~4 KB)
+  await sharp(cuadrada).resize(160, 160).webp({ quality: 72 }).toFile(`${DESTINO}/${nombre}-mini.webp`)
+  console.log(`${nombre}.webp  800x800  ${Math.round(cuadrada.length / 1024)} KB (+ mini)`)
+}
+
+// Cabecera de la comparativa: AF1 y Stan Smith, una al lado de la otra
+const mitades = await Promise.all([['af1.png', 'entera'], ['stan.jpg']].map(async ([a, modo]) => (await encuadrar(a, 800, 800, 0.8, modo)).png().toBuffer()))
+await sharp({ create: { width: 1600, height: 800, channels: 3, background: '#ffffff' } })
+  .composite([{ input: mitades[0], left: 0, top: 0 }, { input: mitades[1], left: 800, top: 0 }])
+  .webp({ quality: CALIDAD })
+  .toFile(`${DESTINO}/air-force-1-vs-stan-smith.webp`)
+console.log('air-force-1-vs-stan-smith.webp  1600x800')

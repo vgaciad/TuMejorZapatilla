@@ -96,9 +96,22 @@ TuMejorZapatilla/
 
 ## Datos
 
-Precios, pesos, drops y ofertas son **orientativos y con fines educativos** (fichas oficiales aproximadas de cada marca; las ofertas son ejemplos).
+Precios, pesos, drops y ofertas son **orientativos y con fines educativos**. Las ofertas son ejemplos.
 
-## Créditos de las fotografías (Unsplash License)
+- **Running y trail:** peso por zapatilla en talla 42 y drop según las fichas oficiales de cada marca (Brooks Ghost 18 y Cascadia 19, Asics Gel-Cumulus 28, Nike Pegasus 42, New Balance 880v15, Hoka Clifton 10 y Speedgoat 6, Saucony Ride 19, Salomon Speedcross 6).
+- **Urbanas y ciclismo:** las marcas no publican el peso, así que se muestra una estimación marcada con «≈». La excepción es la Specialized Torch 2.0: 536 g el par en talla 42, según BikeRadar.
+- **Precios:** PVP de la tienda oficial española de cada marca en diciembre de 2026, redondeado.
+
+## Fotos de producto (© de cada marca)
+
+Las 21 fotos de producto de las fichas, del comparador y de la cabecera de la comparativa AF1 vs Stan Smith son **imágenes oficiales de lanzamiento** de cada modelo, en zapatilla nueva, sin uso. Su propiedad intelectual es de cada marca y se usan solo con fines educativos en esta web de ejemplo.
+
+- **Webs oficiales:** Nike, adidas (Samba OG, Stan Smith y Five Ten), New Balance, Veja, Vans, Asics, Hoka, Saucony, Salomon, Specialized y Shimano.
+- **Tiendas oficiales de la marca en Amazon:** Brooks (Ghost 18 y Cascadia 19) y Converse (Chuck 70). Sus webs no permiten descargar las imágenes.
+
+Las originales están en `imagenes-originales/producto/` (fuera de git). `npm run imagenes` quita el margen del fondo y las centra en 800×800, con una miniatura de 160×160.
+
+## Fotos de ambiente (Unsplash License)
 
 | Archivo(s) | Autor |
 |---|---|
@@ -114,8 +127,6 @@ Precios, pesos, drops y ofertas son **orientativos y con fines educativos** (fic
 | mejores-zapatillas-urbanas-2027.webp | [Mick Haupt](https://unsplash.com/photos/a-display-of-various-shoes-on-a-wall-joHasPcobwg) |
 | zapatilla-urbana-piel-blanca-detalle.webp | [Heber Davis](https://unsplash.com/photos/a-close-up-of-a-white-tennis-shoe-on-a-red-surface-ikx-OFw-hVo) |
 | zapatillas-blancas-piel-lona.webp | [Tuaans](https://unsplash.com/photos/two-pairs-of-sneakers-on-asphalt-ground-0eVzM8_Ru8I) |
-| air-force-1-vs-stan-smith.webp | [Peter Albanese](https://unsplash.com/photos/a-pair-of-white-nike-air-force-sneakers-7fEgCk-1Hkw) |
-| air-force-1-vs-stan-smith.webp, adidas-stan-smith.webp | [Mnz](https://unsplash.com/photos/pair-of-white-low-top-sneakers-BeClz11lyXY) |
 | zapatillas-running-asfalto.webp | [sporlab](https://unsplash.com/photos/pair-of-blue-and-white-adidas-running-shoes-XiZ7pRvCzro) |
 | zapatillas-running-principiantes.webp | [Miguel A Amutio](https://unsplash.com/photos/people-running-on-gray-asphalt-road-during-daytime-Y0woUmyxGrw) |
 | zapatillas-trail-sendero-montana.webp | [Brian Erickson](https://unsplash.com/photos/man-running-on-edge-near-mountain-XFneC_rHR48) |
@@ -128,23 +139,4 @@ Precios, pesos, drops y ofertas son **orientativos y con fines educativos** (fic
 | limpiar-zapatillas-blancas-cepillo.webp | [Huy Le](https://unsplash.com/photos/a-person-with-a-pair-of-shoes-on-a-table-DqHhn-N2Nt0) |
 | zapatillas-blancas-cepillo-limpiador.webp | [Ervan M Wirawan](https://unsplash.com/photos/a-pair-of-white-shoes-next-to-a-white-shoe-brush-Z0KXvonqYZc) |
 | suela-zapatilla-running-vs-trail.webp | [Jordan Hou](https://unsplash.com/photos/underside-of-a-shoe-with-blue-sky-and-curved-structure-ozIjZd7ZZ9s) |
-| suela-zapatilla-running-vs-trail.webp, zapatilla-trail-barro-suelo.webp | [Lucas van Oort](https://unsplash.com/photos/a-pair-of-dirty-shoes-sitting-on-top-of-a-dirt-field-26tHAncRbsU) |
-| nike-air-force-1-blanca.webp | [Peter Albanese](https://unsplash.com/photos/a-pair-of-white-nike-air-force-sneakers-wFNTfYo9Vnc) |
-| adidas-samba-og.webp | [Cris](https://unsplash.com/photos/a-white-and-black-adidas-sneakers-on-a-wooden-floor-fIflxqqzBQY) |
-| new-balance-550.webp | [Ujjawal Gupta](https://unsplash.com/photos/a-pair-of-shoes-on-a-bed-goYYamcwi1Q) |
-| veja-campo.webp | [SJ 📸](https://unsplash.com/photos/a-white-shoe-on-a-wooden-surface-puP3ZeqXvDM) |
-| converse-chuck-70.webp | [Brian Hall](https://unsplash.com/photos/white-converse-all-star-high-top-sneakers-dOCjH4GNxj0) |
-| vans-old-skool.webp | [Dima Solomin](https://unsplash.com/photos/a-pair-of-black-and-white-shoes-PPCxeroNsPA) |
-| zapatilla-running-malla-rosa.webp | [Luísa Schetinger](https://unsplash.com/photos/close-up-photo-of-blue-and-pink-running-shoe-on-green-grass-Fd24fpdxJsQ) |
-| asics-gel-cumulus.webp | [Jakob Owens](https://unsplash.com/photos/person-running-in-gray-asics-sneakers-A4579vLezz8) |
-| nike-pegasus.webp | [Imani Bahati](https://unsplash.com/photos/unpaired-gray-nike-running-shoe-LxVxPA1LOVM) |
-| corredor-zapatillas-ritmo.webp | [Felix yu](https://unsplash.com/photos/runners-legs-in-motion-on-a-track-9orpQvNujSM) |
-| hoka-clifton.webp | [Chris Lynch](https://unsplash.com/photos/a-close-up-of-a-persons-feet-wearing-nike-shoes-gIUoWrD_bZ8) |
-| saucony-ride.webp | [mostafa mahmoudi](https://unsplash.com/photos/a-pair-of-running-shoes-on-a-white-background-W_uDEmTq0po) |
-| zapatillas-trail-embarradas.webp | [Zan Lazarevic](https://unsplash.com/photos/muddy-running-shoes-on-pavement-A2dnBl9LafE) |
-| corredora-trail-sendero.webp | [Audrey Langlois](https://unsplash.com/photos/a-woman-running-up-a-hill-in-the-mountains-xtZc0f1wt4Y) |
-| specialized-torch-carretera.webp | [Vlad Ionita](https://unsplash.com/photos/white-cycling-shoe-on-pavement-_8LfrlY9hdQ) |
-| zapatilla-ciclismo-carretera-blanca.webp | [Evgeniy Bezkorovayniy](https://unsplash.com/photos/cyclist-with-tattoo-on-road-bike--JsLU0kIA04) |
-| zapatilla-ciclismo-calas-pedal.webp | [Ashley de Lotz](https://unsplash.com/photos/person-in-white-nike-sneakers-riding-on-bicycle-eKTZxPnGPQo) |
-| zapatilla-mtb-pedal-plano.webp | [Hans](https://unsplash.com/photos/a-close-up-of-a-person-riding-a-mountain-bike-U9gzZfo6QGM) |
-| zapatilla-mtb-plana-gris.webp | [Njenga Jed](https://unsplash.com/photos/grey-shoe--44CwlhKgHw) |
+| suela-zapatilla-running-vs-trail.webp | [Lucas van Oort](https://unsplash.com/photos/a-pair-of-dirty-shoes-sitting-on-top-of-a-dirt-field-26tHAncRbsU) |
